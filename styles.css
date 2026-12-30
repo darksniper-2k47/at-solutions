@@ -898,3 +898,38 @@ button.repair-item { font-family: var(--font-body); color: var(--text); text-ali
   .btn { white-space: normal; text-align: center; }
   .brand-track .brand-chip { font-size: 1.25rem; padding: 0 1.2rem; }
 }
+
+/* ---------- Phone pass (keep last so it wins) ---------- */
+.dock { display: none; }
+
+@media (max-width: 720px) {
+  .wa-float { display: none; }
+  .dock {
+    display: grid; grid-template-columns: 1fr 1fr 1.7fr; gap: 0.5rem;
+    position: fixed; inset: auto 0 0 0; z-index: 90;
+    padding: 0.6rem 0.8rem calc(0.6rem + env(safe-area-inset-bottom));
+    background: rgba(11, 6, 20, 0.94); backdrop-filter: blur(16px); border-top: 1px solid var(--border-strong);
+  }
+  .dock a { display: flex; align-items: center; justify-content: center; min-height: 48px; border-radius: 999px; border: 1px solid var(--border-strong); font-weight: 800; font-size: 0.95rem; cursor: pointer; }
+  .dock a.dock-wa { background: var(--wa); border-color: var(--wa); color: #06130b; }
+  body { padding-bottom: calc(5rem + env(safe-area-inset-bottom)); }
+  section[id] { scroll-margin-top: 60px; }
+
+  .menu-btn { min-width: 44px; min-height: 44px; align-items: center; justify-content: center; }
+  .hero { padding-top: 2rem; }
+  .hero-buttons { display: grid; gap: 0.8rem; }
+  .hero-buttons .btn { justify-content: center; }
+  .hero-video { max-height: 62vh; }
+  .video-toggle { min-height: 44px; }
+  .brand-strip { margin-top: 2.5rem; }
+  .section { padding: 3rem 0; }
+
+  .repairs-grid { grid-template-columns: 1fr 1fr; gap: 0.6rem; }
+  button.repair-item { padding: 0.8rem; gap: 0.55rem; font-size: 0.88rem; line-height: 1.3; }
+  .input-control, .select-control, .textarea-control { font-size: 1rem; } /* under 16px iPhones zoom in */
+
+  .footer-links a { display: inline-block; padding: 0.65rem 0; }
+
+  /* no fade-in on phones: fast scrolling showed half-invisible sections */
+  .reveal-init { opacity: 1; transform: none; }
+}
