@@ -199,3 +199,16 @@ if (track && !calm) {
   });
   track.classList.add('run');
 }
+
+// Phone tab bar: light up the section you're on
+const tabs = [...document.querySelectorAll('.dock a[href^="#"]')];
+if (tabs.length && 'IntersectionObserver' in window) {
+  const spy = new IntersectionObserver((entries) => {
+    entries.forEach((e) => {
+      if (!e.isIntersecting) return;
+      const id = e.target.id || 'top';
+      tabs.forEach((t) => t.classList.toggle('on', t.hash === `#${id}`));
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('section').forEach((s) => spy.observe(s));
+}
