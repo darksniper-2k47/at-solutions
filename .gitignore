@@ -1,5 +1,21 @@
-_backup-2026-07-25/
+node_modules/
+.vercel
+.env
+.env.local
+
 .DS_Store
 Thumbs.db
 website_preview.mp4
 
+# Backup of the old site — keep local only
+_backup-2026-07-25/
+
+# Planning docs stay private
+CONTEXT.md
+SETUP-GUIDE.html
+
+# Client's raw photo dump + original graphics (the site uses assets/real/)
+at solutions/
+*_n.jpg
+
+.vercel

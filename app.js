@@ -8,13 +8,68 @@ function openWhatsApp(message) {
   window.open(url, '_blank', 'noopener');
 }
 
-// Any element with data-wa="message" opens a prefilled WhatsApp chat
-document.querySelectorAll('[data-wa]').forEach((el) => {
-  el.addEventListener('click', (e) => {
-    e.preventDefault();
-    openWhatsApp(el.dataset.wa);
-  });
+// Any element with data-wa="message" opens a prefilled WhatsApp chat.
+// Delegated, so it also covers laptop cards rendered later from products.json.
+document.addEventListener('click', (e) => {
+  const trigger = e.target.closest('[data-wa]');
+  if (!trigger) return;
+  e.preventDefault();
+  openWhatsApp(trigger.dataset.wa);
 });
+
+// ---------- Laptops in stock (from data/products.json) ----------
+function escapeHtml(text) {
+  return String(text).replace(/[&<>"']/g, (c) => (
+    { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]
+  ));
+}
+
+function productCard(p) {
+  const name = escapeHtml(p.name);
+  const priceLine = p.price
+    ? `<p class="product-price">${escapeHtml(p.price)}</p>`
+    : '';
+  const note = p.note ? `<p class="product-note">${escapeHtml(p.note)}</p>` : '<p class="product-note"></p>';
+
+  const sold = p.status === 'sold';
+  const action = sold
+    ? '<p class="sold-tag">Sold</p>'
+    : `<a class="btn btn-wa btn-block" data-wa="Hi AT Solutions, is the ${name} still available?${p.price ? '' : " What's the price?"}">
+          ${p.price ? 'Order on WhatsApp' : 'Ask price on WhatsApp'}
+        </a>`;
+
+  return `
+    <article class="product-card${sold ? ' sold' : ''}">
+      <div class="product-media"><img src="${escapeHtml(p.image)}" alt="${name}" loading="lazy"></div>
+      <div class="product-body">
+        <h3 class="product-name">${name}</h3>
+        ${priceLine}
+        ${note}
+        ${action}
+      </div>
+    </article>`;
+}
+
+async function loadProducts() {
+  const grid = document.getElementById('shop-grid');
+  if (!grid) return;
+
+  try {
+    // Cache-bust so a freshly deployed list shows up straight away
+    const response = await fetch(`data/products.json?v=${Date.now()}`);
+    if (!response.ok) throw new Error('could not load');
+
+    const products = (await response.json()).filter((p) => p.status !== 'hidden');
+
+    grid.innerHTML = products.length
+      ? products.map(productCard).join('')
+      : `<div class="shop-empty"><p>Stock changes fast. WhatsApp us on 074 240 0053 for what's available today.</p><a class="btn btn-wa" data-wa="Hi AT Solutions, what laptops do you have available today?">WhatsApp us on 074 240 0053</a></div>`;
+  } catch (err) {
+    grid.innerHTML = `<div class="shop-empty"><p>Stock changes fast. WhatsApp us on 074 240 0053 for what's available today.</p><a class="btn btn-wa" data-wa="Hi AT Solutions, what laptops do you have available today?">WhatsApp us on 074 240 0053</a></div>`;
+  }
+}
+
+loadProducts();
 
 // Mobile menu
 const menuBtn = document.getElementById('mobile-menu-toggle');
@@ -93,4 +148,54 @@ if ('IntersectionObserver' in window) {
       if (rect.top < window.innerHeight) el.classList.add('revealed');
     });
   }, 1500);
+}
+
+// Tap a repair to pre-fill the quote form
+document.querySelectorAll('.repair-item').forEach((item) => {
+  item.addEventListener('click', () => {
+    document.getElementById('repair-issue').value = item.textContent.trim();
+    document.querySelectorAll('.repair-item').forEach((el) => el.setAttribute('aria-pressed', String(el === item)));
+    document.querySelector('.quote-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+});
+
+// Videos play only while on screen; reduced-motion users start them by hand
+const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const loops = document.querySelectorAll('video.loop');
+const toggle = document.querySelector('.video-toggle');
+let paused = calm;
+const play = (v) => v.play().catch(() => {});
+const onScreen = (v) => { const r = v.getBoundingClientRect(); return r.bottom > 0 && r.top < window.innerHeight; };
+
+if ('IntersectionObserver' in window) {
+  const videoObserver = new IntersectionObserver((entries) => {
+    entries.forEach((e) => (e.isIntersecting && !paused ? play(e.target) : e.target.pause()));
+  }, { threshold: 0.25 });
+  loops.forEach((v) => videoObserver.observe(v));
+} else if (!calm) {
+  loops.forEach(play);
+}
+
+if (toggle) {
+  const label = () => {
+    toggle.textContent = paused ? 'Play' : 'Pause';
+    toggle.setAttribute('aria-label', `${toggle.textContent} videos`);
+  };
+  label();
+  toggle.addEventListener('click', () => {
+    paused = !paused;
+    loops.forEach((v) => (!paused && onScreen(v) ? play(v) : v.pause()));
+    label();
+  });
+}
+
+// Brand marquee: one duplicate set makes the loop seamless
+const track = document.querySelector('.brand-track');
+if (track && !calm) {
+  [...track.children].forEach((chip) => {
+    const copy = chip.cloneNode(true);
+    copy.setAttribute('aria-hidden', 'true');
+    track.appendChild(copy);
+  });
+  track.classList.add('run');
 }

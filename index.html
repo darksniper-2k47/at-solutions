@@ -5,6 +5,10 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>AT Solutions — Quality Laptops, Repairs & Parts | We Make IT Work</title>
   <meta name="description" content="AT Solutions sells quality refurbished laptops, repairs all laptop brands, and stocks laptop & PC parts. Dell, HP, Lenovo, ASUS, Toshiba and more. Chat to us on WhatsApp.">
+  <meta property="og:title" content="AT Solutions | We Make IT Work">
+  <meta property="og:description" content="Refurbished laptops, repairs and parts. Chat to us on WhatsApp.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://at-solutions-amber.vercel.app/assets/video/hero.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&family=Nunito+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
@@ -45,8 +49,8 @@
   <section class="hero">
     <div class="container hero-grid">
       <div class="hero-content">
-        <div class="badge">Your trusted laptop partner</div>
-        <h1 class="hero-title">Quality laptops <em>you can trust.</em></h1>
+        <div class="badge">Laptops &middot; Repairs &middot; Parts</div>
+        <h1 class="hero-title"><span>We make</span> <span><em>IT</em> work.</span></h1>
         <p class="hero-desc">Refurbished laptops, expert repairs and genuine parts — Dell, HP, Lenovo, ASUS, Toshiba and more. Message us on WhatsApp and we'll sort you out.</p>
         <div class="hero-buttons">
           <a class="btn btn-wa" data-wa="Hi AT Solutions, what laptops do you have in stock?">
@@ -66,20 +70,54 @@
 
       <div class="hero-media">
         <div class="hero-frame">
-          <img src="assets/real/hero-laptops.jpg" alt="AT Solutions — quality laptops in stock" class="hero-img">
+          <video class="hero-video loop" src="assets/video/hero.mp4" poster="assets/video/hero.jpg" muted loop playsinline preload="metadata" aria-label="Our technician opening up and repairing an all-in-one computer"></video>
+          <span class="hero-chip">From our bench</span>
+          <button type="button" class="video-toggle" aria-label="Pause video">Pause</button>
         </div>
       </div>
     </div>
 
-    <div class="brand-strip container" aria-label="Brands we stock and repair">
-      <span class="brand-chip">Dell</span>
-      <span class="brand-chip">HP</span>
-      <span class="brand-chip">Lenovo</span>
-      <span class="brand-chip">ASUS</span>
-      <span class="brand-chip">Toshiba</span>
-      <span class="brand-chip">Acer</span>
-      <span class="brand-chip">Huawei</span>
-      <span class="brand-chip">Apple</span>
+    <div class="brand-strip" aria-label="Brands we stock and repair">
+     <div class="brand-track">
+      <span class="brand-chip"><img src="assets/logos/dell.svg" alt="Dell"></span>
+      <span class="brand-chip"><img src="assets/logos/hp.svg" alt="HP"></span>
+      <span class="brand-chip"><img class="wide" src="assets/logos/lenovo.svg" alt="Lenovo"></span>
+      <span class="brand-chip"><img class="wide" src="assets/logos/asus.svg" alt="ASUS"></span>
+      <span class="brand-chip"><img class="wide" src="assets/logos/toshiba.svg" alt="Toshiba"></span>
+      <span class="brand-chip"><img class="wide" src="assets/logos/acer.svg" alt="Acer"></span>
+      <span class="brand-chip"><img src="assets/logos/huawei.svg" alt="Huawei"></span>
+      <span class="brand-chip"><img src="assets/logos/apple.svg" alt="Apple"></span>
+     </div>
+    </div>
+  </section>
+
+  <!-- Bench footage -->
+  <section class="section bench" id="bench">
+    <div class="container">
+      <div class="section-header">
+        <span class="eyebrow">Inside the shop</span>
+        <h2 class="section-title">We open it up.</h2>
+        <p class="section-desc">Real repair work on our own bench.</p>
+      </div>
+      <div class="bench-row">
+        <figure class="bench-clip">
+          <video class="loop" src="assets/video/open.mp4" poster="assets/video/open.jpg" muted loop playsinline preload="none" aria-label="Opened up: repair footage from our shop"></video>
+          <figcaption>Opened up</figcaption>
+        </figure>
+        <figure class="bench-clip">
+          <video class="loop" src="assets/video/trace.mp4" poster="assets/video/trace.jpg" muted loop playsinline preload="none" aria-label="Screw by screw: repair footage from our shop"></video>
+          <figcaption>Screw by screw</figcaption>
+        </figure>
+        <figure class="bench-clip">
+          <video class="loop" src="assets/video/swap.mp4" poster="assets/video/swap.jpg" muted loop playsinline preload="none" aria-label="Tools out: repair footage from our shop"></video>
+          <figcaption>Tools out</figcaption>
+        </figure>
+        <figure class="bench-clip">
+          <video class="loop" src="assets/video/board.mp4" poster="assets/video/board.jpg" muted loop playsinline preload="none" aria-label="Down to the board: repair footage from our shop"></video>
+          <figcaption>Down to the board</figcaption>
+        </figure>
+      </div>
+      <div class="bench-cta"><a class="btn btn-wa" data-wa="Hi AT Solutions, I saw your repair videos. I need help with my computer.">Bring yours in &mdash; WhatsApp us</a></div>
     </div>
   </section>
 
@@ -92,61 +130,8 @@
         <p class="section-desc">Every laptop is tested and cleaned before it leaves the shop. Stock moves fast — message us for today's list and prices.</p>
       </div>
 
-      <div class="shop-grid">
-        <article class="product-card">
-          <div class="product-media"><img src="assets/real/laptop-huawei.jpg" alt="Huawei MateBook D15" loading="lazy"></div>
-          <div class="product-body">
-            <h3 class="product-name">Huawei MateBook D15</h3>
-            <p class="product-note">Slim 15.6" ultrabook, full-size keyboard, fingerprint power button.</p>
-            <a class="btn btn-wa btn-block" data-wa="Hi AT Solutions, is the Huawei MateBook D15 still available? What's the price?">Ask price on WhatsApp</a>
-          </div>
-        </article>
-
-        <article class="product-card">
-          <div class="product-media"><img src="assets/real/laptop-dell-latitude.jpg" alt="Dell Latitude 7400 Core i7" loading="lazy"></div>
-          <div class="product-body">
-            <h3 class="product-name">Dell Latitude 7400 — Core i7</h3>
-            <p class="product-note">Business-class build, Intel Core i7 8th gen, Windows 11.</p>
-            <a class="btn btn-wa btn-block" data-wa="Hi AT Solutions, is the Dell Latitude 7400 i7 still available? What's the price?">Ask price on WhatsApp</a>
-          </div>
-        </article>
-
-        <article class="product-card">
-          <div class="product-media"><img src="assets/real/laptop-lenovo-ideapad.jpg" alt="Lenovo IdeaPad Slim 5 Core i5" loading="lazy"></div>
-          <div class="product-body">
-            <h3 class="product-name">Lenovo IdeaPad Slim 5 — Core i5</h3>
-            <p class="product-note">Intel Core i5, long battery with rapid charge, privacy camera.</p>
-            <a class="btn btn-wa btn-block" data-wa="Hi AT Solutions, is the Lenovo IdeaPad Slim 5 i5 still available? What's the price?">Ask price on WhatsApp</a>
-          </div>
-        </article>
-
-        <article class="product-card">
-          <div class="product-media"><img src="assets/real/laptop-hp-x360.jpg" alt="HP x360 touchscreen convertible" loading="lazy"></div>
-          <div class="product-body">
-            <h3 class="product-name">HP x360 — touch convertible</h3>
-            <p class="product-note">Flips into tablet mode, touchscreen, great for studies.</p>
-            <a class="btn btn-wa btn-block" data-wa="Hi AT Solutions, is the HP x360 touchscreen still available? What's the price?">Ask price on WhatsApp</a>
-          </div>
-        </article>
-
-        <article class="product-card">
-          <div class="product-media"><img src="assets/real/laptop-acer-spin.jpg" alt="Acer Spin 2-in-1 gold" loading="lazy"></div>
-          <div class="product-body">
-            <h3 class="product-name">Acer Spin — 2-in-1, gold</h3>
-            <p class="product-note">Convertible design in a clean gold finish.</p>
-            <a class="btn btn-wa btn-block" data-wa="Hi AT Solutions, is the gold Acer Spin still available? What's the price?">Ask price on WhatsApp</a>
-          </div>
-        </article>
-
-        <article class="product-card">
-          <div class="product-media"><img src="assets/real/laptop-macbook.jpg" alt="Apple MacBook Pro" loading="lazy"></div>
-          <div class="product-body">
-            <h3 class="product-name">Apple MacBook Pro</h3>
-            <p class="product-note">Classic aluminium MacBook Pro, tested and working.</p>
-            <a class="btn btn-wa btn-block" data-wa="Hi AT Solutions, is the MacBook Pro still available? What's the price?">Ask price on WhatsApp</a>
-          </div>
-        </article>
-      </div>
+      <!-- Rendered from data/products.json by app.js -->
+      <div class="shop-grid" id="shop-grid"></div>
 
       <p class="section-footnote">Don't see what you need? <a data-wa="Hi AT Solutions, I'm looking for a specific laptop. Can you help?" class="text-link">Tell us what you're after</a> — we source laptops too.</p>
     </div>
@@ -158,21 +143,21 @@
       <div class="section-header">
         <span class="eyebrow">Laptop repairing</span>
         <h2 class="section-title">Fast. Reliable. Affordable.</h2>
-        <p class="section-desc">We repair all brands. Tell us what's wrong and get a free quote on WhatsApp — most common repairs are done fast.</p>
+        <p class="section-desc">We repair all brands. Tap your problem, or tell us what's wrong and get a free quote on WhatsApp — most common repairs are done fast.</p>
       </div>
 
       <div class="repairs-layout">
         <div class="repairs-grid">
-          <div class="repair-item"><span class="repair-dot"></span>Screen replacement</div>
-          <div class="repair-item"><span class="repair-dot"></span>Keyboard replacement</div>
-          <div class="repair-item"><span class="repair-dot"></span>Battery replacement</div>
-          <div class="repair-item"><span class="repair-dot"></span>Charging port repair</div>
-          <div class="repair-item"><span class="repair-dot"></span>Overheating issues</div>
-          <div class="repair-item"><span class="repair-dot"></span>No power / not turning on</div>
-          <div class="repair-item"><span class="repair-dot"></span>Software issues</div>
-          <div class="repair-item"><span class="repair-dot"></span>Virus &amp; malware removal</div>
-          <div class="repair-item"><span class="repair-dot"></span>Hard drive / SSD upgrade</div>
-          <div class="repair-item"><span class="repair-dot"></span>General checkup &amp; cleaning</div>
+          <button type="button" class="repair-item"><span class="repair-dot"></span>Screen replacement</button>
+          <button type="button" class="repair-item"><span class="repair-dot"></span>Keyboard replacement</button>
+          <button type="button" class="repair-item"><span class="repair-dot"></span>Battery replacement</button>
+          <button type="button" class="repair-item"><span class="repair-dot"></span>Charging port repair</button>
+          <button type="button" class="repair-item"><span class="repair-dot"></span>Overheating issues</button>
+          <button type="button" class="repair-item"><span class="repair-dot"></span>No power / not turning on</button>
+          <button type="button" class="repair-item"><span class="repair-dot"></span>Software issues</button>
+          <button type="button" class="repair-item"><span class="repair-dot"></span>Virus &amp; malware removal</button>
+          <button type="button" class="repair-item"><span class="repair-dot"></span>Hard drive / SSD upgrade</button>
+          <button type="button" class="repair-item"><span class="repair-dot"></span>General checkup &amp; cleaning</button>
         </div>
 
         <div class="quote-card">
@@ -186,7 +171,7 @@
               <option>Keyboard replacement</option>
               <option>Battery replacement</option>
               <option>Charging port repair</option>
-              <option>Overheating</option>
+              <option>Overheating issues</option>
               <option>No power / not turning on</option>
               <option>Software issues</option>
               <option>Virus &amp; malware removal</option>

@@ -1,0 +1,10 @@
+{
+  "name": "at-solutions-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "AT Solutions website — static front end with GitHub-backed admin",
+  "type": "module",
+  "engines": {
+    "node": ">=18"
+  }
+}

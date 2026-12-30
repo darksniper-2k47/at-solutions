@@ -1,0 +1,19 @@
+# Keep private / heavy / source-only files off the Vercel deploy
+.git
+node_modules
+.vercel
+.env
+.env.*
+SETUP-GUIDE.html
+CONTEXT.md
+_backup-*
+at solutions
+*_n.jpg
+website_preview.mp4
+reels
+*.MOV
+AT_Solutions_live_voiceover.md
+*.md
+AT_Solutions_live.mp3
+
+AT_Solutions_*
