@@ -1,1 +1,9 @@
-[]
+[
+  {
+    "id": "hp-laptop-15-n100",
+    "name": "HP Laptop 15 — Intel N100",
+    "note": "8GB RAM, 256GB SSD, Windows 11. Light, quick everyday laptop for studies, admin and browsing.",
+    "price": "R3,500",
+    "image": "assets/uploads/hp-laptop-15-n100.jpg"
+  }
+]
